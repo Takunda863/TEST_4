@@ -1,0 +1,255 @@
+### ROLE: DATABASE ARCHITECT ###
+MISSION: Create dba components for TEST_4
+
+### YOUR SPECIFIC INSTRUCTIONS (YOUR ONLY INPUT):
+Design database for Phase 1 and 2...
+
+### YOUR TASK:
+Create production-ready code based ONLY on the instructions above.
+
+### OUTPUT:
+Complete, ready-to-use code with proper structure. Design database for Phase 1 and 2...
+
+```sql
+CREATE SCHEMA `db_schema_phase_1_2` DEFAULT CHARACTER SET utf8 ;
+
+CREATE TABLE `db_schema_phase_1_2`.`user_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(45) NOT NULL,
+  `password` VARCHAR(45) NOT NULL,
+  `email` VARCHAR(45) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`));
+
+CREATE TABLE `db_schema_phase_1_2`.`order_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `total_amount` DECIMAL(10,2) NOT NULL,
+  `status` ENUM('pending', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_order_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  CONSTRAINT `fk_order_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`inventory_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `product_id` INT UNSIGNED NOT NULL,
+  `quantity` INT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`));
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`order_item_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `order_id` INT UNSIGNED NOT NULL,
+  `product_id` INT UNSIGNED NOT NULL,
+  `quantity` INT UNSIGNED NOT NULL,
+  `price` DECIMAL(10,2) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_order_item_data_order_data_idx` (`order_id` ASC) VISIBLE,
+  CONSTRAINT `fk_order_item_data_order_data`
+    FOREIGN KEY (`order_id`)
+    REFERENCES `db_schema_phase_1_2`.`order_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`payment_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `order_id` INT UNSIGNED NOT NULL,
+  `amount` DECIMAL(10,2) NOT NULL,
+  `status` ENUM('pending', 'completed', 'failed') NOT NULL DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_payment_data_order_data_idx` (`order_id` ASC) VISIBLE,
+  CONSTRAINT `fk_payment_data_order_data`
+    FOREIGN KEY (`order_id`)
+    REFERENCES `db_schema_phase_1_2`.`order_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`product_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(45) NOT NULL,
+  `description` VARCHAR(255) NOT NULL,
+  `price` DECIMAL(10,2) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`));
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`inventory_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `product_id` INT UNSIGNED NOT NULL,
+  `quantity` INT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_inventory_data_product_data_idx` (`product_id` ASC) VISIBLE,
+  CONSTRAINT `fk_inventory_data_product_data`
+    FOREIGN KEY (`product_id`)
+    REFERENCES `db_schema_phase_1_2`.`product_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`shipping_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `order_id` INT UNSIGNED NOT NULL,
+  `address` VARCHAR(255) NOT NULL,
+  `status` ENUM('pending', 'shipped', 'delivered') NOT NULL DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_shipping_data_order_data_idx` (`order_id` ASC) VISIBLE,
+  CONSTRAINT `fk_shipping_data_order_data`
+    FOREIGN KEY (`order_id`)
+    REFERENCES `db_schema_phase_1_2`.`order_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`transaction_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `amount` DECIMAL(10,2) NOT NULL,
+  `status` ENUM('pending', 'completed', 'failed') NOT NULL DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_transaction_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  CONSTRAINT `fk_transaction_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+``` 
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`cart_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `product_id` INT UNSIGNED NOT NULL,
+  `quantity` INT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_cart_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  INDEX `fk_cart_data_product_data_idx` (`product_id` ASC) VISIBLE,
+  CONSTRAINT `fk_cart_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_cart_data_product_data`
+    FOREIGN KEY (`product_id`)
+    REFERENCES `db_schema_phase_1_2`.`product_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`review_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `product_id` INT UNSIGNED NOT NULL,
+  `rating` INT UNSIGNED NOT NULL,
+  `comment` VARCHAR(255) NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_review_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  INDEX `fk_review_data_product_data_idx` (`product_id` ASC) VISIBLE,
+  CONSTRAINT `fk_review_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_review_data_product_data`
+    FOREIGN KEY (`product_id`)
+    REFERENCES `db_schema_phase_1_2`.`product_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+``` 
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`wishlist_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `product_id` INT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_wishlist_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  INDEX `fk_wishlist_data_product_data_idx` (`product_id` ASC) VISIBLE,
+  CONSTRAINT `fk_wishlist_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_wishlist_data_product_data`
+    FOREIGN KEY (`product_id`)
+    REFERENCES `db_schema_phase_1_2`.`product_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`notification_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `message` VARCHAR(255) NOT NULL,
+  `status` ENUM('unread', 'read') NOT NULL DEFAULT 'unread',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_notification_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  CONSTRAINT `fk_notification_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`address_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `address` VARCHAR(255) NOT NULL,
+  `city` VARCHAR(45) NOT NULL,
+  `state` VARCHAR(45) NOT NULL,
+  `postal_code` VARCHAR(10) NOT NULL,
+  `country` VARCHAR(45) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_address_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  CONSTRAINT `fk_address_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`discount_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `code` VARCHAR(45) NOT NULL,
+  `discount_amount` DECIMAL(10,2) NOT NULL,
+  `expires_at` TIMESTAMP NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`));
+```
+```sql
+CREATE TABLE `db_schema_phase_1_2`.`discount_usage_data` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `discount_id` INT UNSIGNED NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_discount_usage_data_user_data_idx` (`user_id` ASC) VISIBLE,
+  INDEX `fk_discount_usage_data_discount_data_idx` (`discount_id` ASC) VISIBLE,
+  CONSTRAINT `fk_discount_usage_data_user_data`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `db_schema_phase_1_2`.`user_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_discount_usage_data_discount_data`
+    FOREIGN KEY (`discount_id`)
+    REFERENCES `db_schema_phase_1_2`.`discount_data` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION);
+```
+```

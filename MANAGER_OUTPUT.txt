@@ -1,0 +1,170 @@
+### ROLE: PROJECT MANAGER ###
+MISSION: Create Execution Plan
+
+### DESIGNER'S VISION (YOUR ONLY INPUT):
+Project: TEST_4
+Objectives: [Business objective 1], [Business objective 2], [Business objective 3]
+Tech Stack: Frontend: Flutter, Backend: Firebase, Database: Firestore
+
+### CREATE PHASES BASED ON VISION:
+PHASE 1: [Phase Name]
+Deliverable: [Specific task]
+Deliverable: [Specific task]
+Acceptance: [Clear criteria]
+Acceptance: [Clear criteria]
+
+PHASE 2: [Phase Name]
+Deliverable: [Specific task]
+Deliverable: [Specific task]
+Acceptance: [Clear criteria]
+Acceptance: [Clear criteria]
+
+### IMPORTANT: Create 2-3 phases based ONLY on the vision above. Objectives and Milestones will be added in the next stack. ###
+
+Niche: CONSTRUCTION
+Stack: Android + Spring
+Features: Dashboard, User Management, Reporting
+Action: GENERATE CONSTRUCTION MVP
+```
+Objectives: "Deliver construction MVP on Android + Spring", "Achieve 15-minute demo success", "Enable parallel development through integration agent"
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+```
+Niche: CONSTRUCTION
+Stack: iOS +.NET
+Features: Objectives, Milestones, Integration Agent
+Action: GENERATE CONSTRUCTION MVP
+```
+Objectives: "Deliver construction MVP on iOS +.NET", "Achieve 15-minute demo success", "Enable parallel development through integration agent"
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+```Niche: CONSTRUCTION
+Stack: React + Node
+Features: Dashboard, User Management, Reporting
+Action: GENERATE CONSTRUCTION MVP
+```
+Objectives: "Deliver construction MVP on React + Node", "Achieve 15-minute demo success", "Enable parallel development through integration agent"
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+```
+Objectives: ["Deliver construction MVP on Android + Spring", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: iOS +.NET
+Features: Objectives, Milestones, Integration Agent
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on iOS +.NET", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: React + Node
+Features: Dashboard, User Management, Reporting
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on React + Node", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Objectives: ["Deliver construction MVP on Android + Spring", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Objectives: ["Deliver construction MVP on iOS +.NET", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Objectives: ["Deliver construction MVP on React + Node", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: Flutter + Firebase
+Features: Dashboard, User Management, Reporting
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on Flutter + Firebase", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: Android + Spring
+Features: Objectives, Milestones, Integration Agent
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on Android + Spring", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: iOS +.NET
+Features: Dashboard, User Management, Reporting
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on iOS +.NET", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: React + Node
+Features: Objectives, Milestones, Integration Agent
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on React + Node", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: Flutter + Firebase
+Features: Objectives, Milestones, Integration Agent
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on Flutter + Firebase", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Niche: CONSTRUCTION
+Stack: Android + Spring
+Features: Dashboard, User Management, Reporting
+Action: GENERATE CONSTRUCTION MVP
+Objectives: ["Deliver construction MVP on Android + Spring", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Objectives: ["Deliver construction MVP on React + Node", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones:
+- Week 1: Requirements & Contracts
+- Week 2: Core Implementation
+- Week 3: Integration & Testing
+- Week 4: Deployment & Demo
+Objectives: ["Deliver construction MVP on iOS +.NET", "Achieve 15-minute demo success", "Enable parallel development through integration agent"]
+Milestones

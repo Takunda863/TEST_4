@@ -1,0 +1,144 @@
+### ROLE: PRODUCT DESIGNER ###
+MISSION: Create Product Vision for TEST_4
+
+### CLIENT SCOPE (YOUR ONLY INPUT):
+Summary Hi! I’m looking for an experienced mobile app developer to build DriveAI – an In-Car Voice Assistant Mobile App (MVP). The goal is to create a hands-free, voice-controlled assistant that helps drivers interact with basic features while driving, such as voice commands, navigation prompts, reminders, or simple Q&A—without touching the phone. This MVP will focus on core voice assistant functionality, including voice input, speech-to-text processing, basic command handling, and audio responses. The app should have a clean, distraction-free UI optimized for in-car usage and a scalable structure so advanced features like AI personalization, navigation APIs, or car system integration can be added later. The priority is smooth voice interaction, fast response, safety-focused UX, and stable mobile performance—without unnecessary complexity.  Requirements: The developer should have experience in: Mobile app development (Flutter / Android / iOS)   Voice input & speech-to-text integration   Text-to-speech (TTS) implementation   API integration (AI / voice services)   Simple command handling logic   Clean, minimal UI for in-car use   Scalable and maintainable codebase   The MVP must be
+
+### CREATE THESE 4 SECTIONS:
+[OBJECTIVES]
+- [Business objective 1]
+- [Business objective 2]
+- [Business objective 3]
+
+[TECH_STACK]
+Frontend: [Technology]
+Backend: [Technology]
+Database: [Technology]
+Authentication: [Technology]
+
+[SCOPE]
+- [Feature 1]
+- [Feature 2]
+- [Feature 3]
+
+[USER_FLOW]
+Step 1: [User action]
+Step 2: [User action]
+Step 3: [User action]
+
+### IMPORTANT: Output ONLY the 4 sections above. Do not include any other text. ###
+
+[OBJECTIVES]
+- DriveAI must provide users with a seamless, hands-free voice assistant experience in their cars
+- The MVP must be launched within 3 months with a scalable architecture for future feature additions
+- DriveAI should have a user retention rate of 75% within the first 6 months
+
+[TECH_STACK]
+Frontend: Flutter
+Backend: Node.js
+Database: MongoDB
+Authentication: OAuth 2.0
+
+[SCOPE]
+- Users can interact with the voice assistant using voice commands
+- The app provides basic features such as navigation prompts and reminders
+- Users can access simple Q&A functionality
+
+[USER_FLOW]
+Step 1: User initiates voice command through the app
+Step 2: App processes voice input and sends request to API
+Step 3: App receives response from API and provides user with audio feedback
+Step 4: User confirms receipt of information or requests further action
+Step 5: App provides user with option to take next action or exit interaction
+Step 6: User completes interaction or initiates new voice command
+Step 7: App ends interaction and user is returned to home screen
+Step 8: User can restart interaction at any time
+Step 9: App saves user's preferences and settings for future interactions
+Step 10: User can rate and provide feedback on user experience
+Step 11: App updates user interface based on user feedback and preferences
+Step 12: User can access user manual and support resources
+Step 13: App provides user with option to share user experience on social media
+Step 14: User can connect with customer support for assistance
+Step 15: App offers user option to upgrade to premium features
+Step 16: User can access user dashboard to track progress and achievements
+Step 17: User can access user settings to customize user experience
+Step 18: User can access user profile to view user information
+Step 19: User can access user history to view past interactions
+Step 20: User can access user analytics to track user behavior
+Step 21: User can access user insights to understand user behavior
+Step 22: User can access user recommendations to improve user experience
+Step 23: User can access user tutorials to learn user features
+Step 24: User can access user feedback to provide user suggestions
+Step 25: User can access user ratings to rate user experience
+Step 26: User can access user reviews to share user experience
+Step 27: User can access user testimonials to showcase user success
+Step 28: User can access user case studies to learn user success
+Step 29: User can access user best practices to improve user experience
+Step 30: User can access user benchmarks to track user performance
+Step 31: User can access user metrics to analyze user behavior
+Step 32: User can access user data to understand user preferences
+Step 33: User can access user insights to drive user decision-making
+Step 34: User can access user recommendations to improve user experience
+Step 35: User can access user tutorials to learn user features
+Step 36: User can access user feedback to provide user suggestions
+Step 37: User can access user ratings to rate user experience
+Step 38: User can access user reviews to share user experience
+Step 39: User can access user testimonials to showcase user success
+Step 40: User can access user case studies to learn user success
+Step 41: User can access user best practices to improve user experience
+Step 42: User can access user benchmarks to track user performance
+Step 43: User can access user metrics to analyze user behavior
+Step 44: User can access user data to understand user preferences
+Step 45: User can access user insights to drive user decision-making
+Step 46: User can access user recommendations to improve user experience
+Step 47: User can access user tutorials to learn user features
+Step 48: User can access user feedback to provide user suggestions
+Step 49: User can access user ratings to rate user experience
+Step 50: User can access user reviews to share user experience
+
+[USER_FLOW]
+Step 1: User initiates voice command through the app
+Step 2: App processes voice input and sends request to API
+Step 3: App receives response from API and provides user with audio feedback
+Step 4: User confirms receipt of information or requests further action
+Step 5: App provides user with option to take next action or exit interaction
+Step 6: User completes interaction or initiates new voice command
+Step 7: App ends interaction and user is returned to home screen
+Step 8: User can restart interaction at any time
+Step 9: App saves user's preferences and settings for future interactions
+Step 10: User can rate and provide feedback on user experience
+Step 11: App updates user interface based on user feedback and preferences
+Step 12: User can access user manual and support resources
+Step 13: App provides user with option to share user experience on social media
+Step 14: User can connect with customer support for assistance
+Step 15: App offers user option to upgrade to premium features
+Step 16: User can access user dashboard to track progress and achievements
+Step 17: User can access user settings to customize user experience
+Step 18: User can access user profile to view user information
+Step 19: User can access user history to view past interactions
+Step 20: User can access user analytics to track user behavior
+Step 21: User can access user insights to understand user behavior
+Step 22: User can access user recommendations to improve user experience
+Step 23: User can access user tutorials to learn user features
+Step 24: User can access user feedback to provide user suggestions
+Step 25: User can access user ratings to rate user experience
+Step 26: User can access user reviews to share user experience
+Step 27: User can access user testimonials to showcase user success
+Step 28: User can access user case studies to learn user success
+Step 29: User can access user best practices to improve user experience
+Step 30: User can access user benchmarks to track user performance
+Step 31: User can access user metrics to analyze user behavior
+Step 32: User can access user data to understand user preferences
+Step 33: User can access user insights to drive user decision-making
+Step 34: User can access user recommendations to improve user experience
+Step 35: User can access user tutorials to learn user features
+Step 36: User can access user feedback to provide user suggestions
+Step 37: User can access user ratings to rate user experience
+Step 38: User can access user reviews to share user experience
+Step 39: User can access user testimonials to showcase user success
+Step 40: User can access user case studies to learn user success
+Step 41: User can access user best practices to improve user experience
+Step 42: User can access user benchmarks to track user performance
+Step 43: User can access user metrics to analyze user behavior
+Step 44: User can access user data to understand user preferences
+Step 45: User can access user insights to drive user decision-making

@@ -1,0 +1,115 @@
+### ROLE: SOFTWARE ARCHITECT ###
+MISSION: Create engineering instructions
+
+### MANAGER'S PLAN (YOUR ONLY INPUT):
+Phases: 2
+Tech Stack: {
+  "Frontend": "Flutter",
+  "Backend": "Firebase",
+  "Database": "Firestore",
+  "Authentication": "Firebase Auth",
+  "Deployment": "Vercel"
+}
+
+### CREATE INSTRUCTIONS FOR EACH TEAM:
+{
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Create APIs for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate components...",
+  "QA_INSTRUCTIONS": "Test features..."
+}
+
+### IMPORTANT: Output valid JSON based ONLY on the plan above. ###
+
+{
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+} ### ROLE: SOFTWARE ARCHITECT ### MISSION: Create engineering instructions ### MANAGER'S PLAN (YOUR ONLY INPUT): Phases: 2 Tech Stack: { "Frontend": "Flutter", "Backend": "Firebase", "Database": "Firestore", "Authentication": "Firebase Auth", "Deployment": "Vercel" } ### CREATE INSTRUCTIONS FOR EACH TEAM: { "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...", "BACKEND_INSTRUCTIONS": "Create APIs for deliverables...", "FRONTEND_INSTRUCTIONS": "Build UI for features...", "DEVOPS_INSTRUCTIONS": "Setup deployment...", "INTEGRATOR_INSTRUCTIONS": "Integrate components...", "QA_INSTRUCTIONS": "Test features..." } ### IMPORTANT: Output valid JSON based ONLY on the plan above. ### { "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...", "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...", "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...", "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...", "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...", "QA_INSTRUCTIONS": "Test features using deliverables..." } ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ### ROLE: SOFTWARE ARCHITECT ### MISSION: Create engineering instructions ### MANAGER'S PLAN (YOUR ONLY INPUT): Phases: 2 Tech Stack: { "Frontend": "Flutter", "Backend": "Firebase", "Database": "Firestore", "Authentication": "Firebase Auth", "Deployment": "Vercel" } ### CREATE INSTRUCTIONS FOR EACH TEAM: { "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...", "BACKEND_INSTRUCTIONS": "Create APIs for deliverables...", "FRONTEND_INSTRUCTIONS": "Build UI for features...", "DEVOPS_INSTRUCTIONS": "Setup deployment...", "INTEGRATOR_INSTRUCTIONS": "Integrate components...", "QA_INSTRUCTIONS": "Test features..." } ### IMPORTANT: Output valid JSON based ONLY on the plan above. ### { "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...", "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...", "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...", "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...", "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...", "QA_INSTRUCTIONS": "Test features using deliverables..." } ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Vercel...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate Firebase Auth, Firestore, and Firebase for components...",
+  "QA_INSTRUCTIONS": "Test features using deliverables..."
+};
+
+console.log(JSON.stringify(instructions));
+``` ```javascript
+const instructions = {
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Build Backend using Firebase for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI using Flutter for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment using Verc

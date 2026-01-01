@@ -1,0 +1,278 @@
+### ROLE: DEVOPS ENGINEER ###
+MISSION: Create devops components for TEST_4
+
+### YOUR SPECIFIC INSTRUCTIONS (YOUR ONLY INPUT):
+Setup deployment...
+
+### YOUR TASK:
+Create production-ready code based ONLY on the instructions above.
+
+### OUTPUT:
+Complete, ready-to-use code with proper structure.
+
+```yaml
+# Jenkinsfile
+pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                script {
+                    def mvnHome = tool 'maven3'
+                    sh "${mvnHome}/bin/mvn clean package"
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                script {
+                    def mvnHome = tool 'maven3'
+                    sh "${mvnHome}/bin/mvn test"
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                script {
+                    def mvnHome = tool 'maven3'
+                    sh "${mvnHome}/bin/mvn deploy"
+                }
+            }
+        }
+    }
+}
+```
+
+```xml
+<!-- pom.xml -->
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.example</groupId>
+    <artifactId>test-4</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <junit.version>4.13.2</junit.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.example.test4.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>${jdk.version}</source>
+                    <target>${jdk.version}</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+```
+
+```java
+// Main.java
+package com.example.test4;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+```
+
+```xml
+<!-- Dockerfile -->
+<dockerfile>
+    FROM openjdk:8-jdk-alpine
+    VOLUME /tmp
+    ADD target/test-4-1.0-SNAPSHOT.jar app.jar
+    RUN bash -c 'touch /app.jar'
+    ENV JAVA_OPTS=""
+    EXPOSE 8080
+    ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]
+</dockerfile>
+```
+
+```bash
+# .env file
+JENKINS_URL=http://localhost:8080
+GIT_URL=https://github.com/user/repo.git
+MAVEN_HOME=/usr/local/apache-maven-3.8.1
+JDK_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+DOCKER_HOST=tcp://localhost:2375
+DOCKER_MACHINE_NAME=default
+```
+
+```bash
+# deploy.sh
+#!/bin/bash
+
+# Build the project
+mvn clean package
+
+# Run tests
+mvn test
+
+# Build Docker image
+docker build -t test-4 .
+
+# Push Docker image to registry
+docker push test-4
+
+# Deploy to Kubernetes
+kubectl apply -f deployment.yaml
+```
+
+```yaml
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-4
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: test-4
+  template:
+    metadata:
+      labels:
+        app: test-4
+    spec:
+      containers:
+      - name: test-4
+        image: test-4:latest
+        ports:
+        - containerPort: 8080
+```
+
+```bash
+# startup.sh
+#!/bin/bash
+
+# Start Docker containers
+docker-compose up -d
+
+# Start Kubernetes services
+kubectl apply -f services.yaml
+```
+
+```yaml
+# services.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: test-4
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 8080
+  selector:
+    app: test-4
+```
+
+```bash
+# shutdown.sh
+#!/bin/bash
+
+# Shutdown Kubernetes services
+kubectl delete -f services.yaml
+
+# Shutdown Docker containers
+docker-compose down
+```
+
+```bash
+# cleanup.sh
+#!/bin/bash
+
+# Remove Docker images
+docker rmi test-4
+
+# Remove Kubernetes deployments
+kubectl delete -f deployment.yaml
+```
+
+```bash
+# monitoring.sh
+#!/bin/bash
+
+# Start monitoring services
+docker-compose up -d monitoring
+
+# Start Kubernetes monitoring services
+kubectl apply -f monitoring.yaml
+```
+
+```yaml
+# monitoring.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: monitoring
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 9090
+    targetPort: 9090
+  selector:
+    app: monitoring
+```
+
+```bash
+# logs.sh
+#!/bin/bash
+
+# Show Docker logs
+docker logs -f test-4
+
+# Show Kubernetes logs
+kubectl logs -f test-4
+```
+
+```bash
+# status.sh
+#!/bin/bash
+
+# Show Docker status
+docker ps -a
+
+# Show Kubernetes status
+kubectl get pods
+```
+
+```bash
+# restart.sh
+#!/bin/bash
+
+# Restart Docker containers
+docker-compose restart
+
+# Restart Kubernetes services
+kubectl rollout restart deployment

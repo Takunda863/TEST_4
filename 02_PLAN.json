@@ -1,0 +1,42 @@
+{
+  "phases": [
+    {
+      "name": "PHASE 1: [Phase Name]",
+      "deliverables": [
+        "[Specific task]",
+        "[Specific task]"
+      ],
+      "criteria": [
+        "[Clear criteria]",
+        "[Clear criteria]"
+      ]
+    },
+    {
+      "name": "PHASE 2: [Phase Name]",
+      "deliverables": [
+        "[Specific task]",
+        "[Specific task]",
+        "Week 1: Requirements & Contracts"
+      ],
+      "criteria": [
+        "[Clear criteria]",
+        "[Clear criteria]"
+      ]
+    }
+  ],
+  "deliverables": [
+    "PHASE 1: [Phase Name]",
+    "PHASE 2: [Phase Name]"
+  ],
+  "acceptance_criteria": {
+    "PHASE 1: [Phase Name]": [
+      "[Clear criteria]",
+      "[Clear criteria]"
+    ],
+    "PHASE 2: [Phase Name]": [
+      "[Clear criteria]",
+      "[Clear criteria]"
+    ]
+  },
+  "mvp_target": 0.6
+}

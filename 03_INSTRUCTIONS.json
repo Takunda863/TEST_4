@@ -1,0 +1,8 @@
+{
+  "DBA_INSTRUCTIONS": "Design database for Phase 1 and 2...",
+  "BACKEND_INSTRUCTIONS": "Create APIs for deliverables...",
+  "FRONTEND_INSTRUCTIONS": "Build UI for features...",
+  "DEVOPS_INSTRUCTIONS": "Setup deployment...",
+  "INTEGRATOR_INSTRUCTIONS": "Integrate components...",
+  "QA_INSTRUCTIONS": "Test features..."
+}

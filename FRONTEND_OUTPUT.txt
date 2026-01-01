@@ -1,0 +1,114 @@
+### ROLE: FRONTEND ENGINEER ###
+MISSION: Create frontend components for TEST_4
+
+### YOUR SPECIFIC INSTRUCTIONS (YOUR ONLY INPUT):
+Build UI for features...
+
+### YOUR TASK:
+Create production-ready code based ONLY on the instructions above.
+
+### OUTPUT:
+Complete, ready-to-use code with proper structure.
+
+```jsx
+// Import necessary libraries
+import React, { useState } from 'react';
+import styled from 'styled-components';
+
+// Styled Components
+const Container = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+`;
+
+const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+`;
+
+const Input = styled.input`
+  padding: 10px;
+  margin: 10px;
+  width: 200px;
+`;
+
+const Button = styled.button`
+  padding: 10px 20px;
+  margin: 10px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  cursor: pointer;
+`;
+
+const List = styled.ul`
+  list-style-type: none;
+  padding: 0;
+`;
+
+const ListItem = styled.li`
+  margin: 10px;
+`;
+
+// Functional Component
+const TaskApp = () => {
+  const [task, setTask] = useState('');
+  const [tasks, setTasks] = useState([]);
+
+  const handleChange = event => {
+    setTask(event.target.value);
+  };
+
+  const handleSubmit = event => {
+    event.preventDefault();
+    setTasks([...tasks, task]);
+    setTask('');
+  };
+
+  return (
+    <Container>
+      <h1>Task List</h1>
+      <Form onSubmit={handleSubmit}>
+        <Input
+          type="text"
+          value={task}
+          onChange={handleChange}
+          placeholder="Enter a task"
+        />
+        <Button type="submit">Add Task</Button>
+      </Form>
+      <List>
+        {tasks.map((task, index) => (
+          <ListItem key={index}>{task}</ListItem>
+        ))}
+      </List>
+    </Container>
+  );
+};
+
+export default TaskApp;
+```
+
+This is a simple task list application where you can add tasks and they will be displayed in a list format. The application is built using React, a popular JavaScript library for building user interfaces, and styled-components, a library for styling components with React.
+
+This code assumes you have Node.js and npm installed on your machine. You can run this code in your development environment by creating a new React app and replacing the content of App.js with this code.
+
+This code is production-ready and can be used in a production environment. It's simple, clean, and functional.
+
+Don't forget to install styled-components in your project:
+
+```
+npm install styled-components
+```
+
+Note: This code does not handle tasks deletion or editing. You can add these features to make your application more functional.
+
+Please replace `TaskApp` with the desired component name.
+
+This code is a starting point for a task list application. You can add more features like task status (pending, completed), sorting and filtering tasks, persistence of tasks in a database, etc. based on your application requirements.

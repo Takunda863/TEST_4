@@ -1,0 +1,299 @@
+### ROLE: BACKEND ENGINEER ###
+MISSION: Create backend components for TEST_4
+
+### YOUR SPECIFIC INSTRUCTIONS (YOUR ONLY INPUT):
+Create APIs for deliverables...
+
+### YOUR TASK:
+Create production-ready code based ONLY on the instructions above.
+
+### OUTPUT:
+Complete, ready-to-use code with proper structure.
+```javascript
+// @route   GET /api/deliverables
+// @desc    Get deliverables data from backend
+const getDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({});
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverables };
+```
+```javascript
+// @route   POST /api/deliverables
+// @desc    Create new deliverable data
+const createDeliverable = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.create(req.body);
+    res.status(201).json({ status: "success", data });
+});
+
+module.exports = { createDeliverable };
+```
+```javascript
+// @route   PUT /api/deliverables/:id
+// @desc    Update deliverable data
+const updateDeliverable = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+        runValidators: true
+    });
+    if (!data) {
+        res.status(404);
+        throw new Error("Deliverable data not found");
+    }
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { updateDeliverable };
+```
+```javascript
+// @route   DELETE /api/deliverables/:id
+// @desc    Delete deliverable data
+const deleteDeliverable = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.findByIdAndRemove(req.params.id);
+    if (!data) {
+        res.status(404);
+        throw new Error("Deliverable data not found");
+    }
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { deleteDeliverable };
+```
+```javascript
+// @route   GET /api/deliverables/:id
+// @desc    Get single deliverable data
+const getDeliverableById = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.findById(req.params.id);
+    if (!data) {
+        res.status(404);
+        throw new Error("Deliverable data not found");
+    }
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverableById };
+```
+```javascript
+// @route   GET /api/deliverables/search?query=...
+// @desc    Get deliverable data by search query
+const searchDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ $text: { $search: req.query.query } });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { searchDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/stats
+// @desc    Get deliverable data stats
+const getDeliverablesStats = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.aggregate([
+        {
+            $group: {
+                _id: null,
+                count: { $sum: 1 },
+                total: { $sum: "$amount" }
+            }
+        }
+    ]);
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesStats };
+```
+```javascript
+// @route   POST /api/deliverables/upload
+// @desc    Upload deliverable data
+const uploadDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.insertMany(req.body);
+    res.status(201).json({ status: "success", data });
+});
+
+module.exports = { uploadDeliverables };
+```
+```javascript
+// @route   PUT /api/deliverables/updateStatus
+// @desc    Update status of deliverable data
+const updateDeliverablesStatus = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.updateMany({}, { $set: { status: req.body.status } });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { updateDeliverablesStatus };
+```
+```javascript
+// @route   DELETE /api/deliverables/deleteAll
+// @desc    Delete all deliverable data
+const deleteAllDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.deleteMany({});
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { deleteAllDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/export
+// @desc    Export deliverable data
+const exportDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({});
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { exportDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/import
+// @desc    Import deliverable data
+const importDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.insertMany(req.body);
+    res.status(201).json({ status: "success", data });
+});
+
+module.exports = { importDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/getRecent
+// @desc    Get recent deliverable data
+const getRecentDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({}).sort({ createdAt: -1 }).limit(5);
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getRecentDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/getOldest
+// @desc    Get oldest deliverable data
+const getOldestDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({}).sort({ createdAt: 1 }).limit(5);
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getOldestDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/getRandom
+// @desc    Get random deliverable data
+const getRandomDeliverables = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.aggregate([{ $sample: { size: 5 } }]);
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getRandomDeliverables };
+```
+```javascript
+// @route   GET /api/deliverables/getByStatus
+// @desc    Get deliverable data by status
+const getDeliverablesByStatus = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ status: req.query.status });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByStatus };
+```
+```javascript
+// @route   GET /api/deliverables/getByType
+// @desc    Get deliverable data by type
+const getDeliverablesByType = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ type: req.query.type });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByType };
+```
+```javascript
+// @route   GET /api/deliverables/getByPriority
+// @desc    Get deliverable data by priority
+const getDeliverablesByPriority = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ priority: req.query.priority });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByPriority };
+```
+```javascript
+// @route   GET /api/deliverables/getByDate
+// @desc    Get deliverable data by date
+const getDeliverablesByDate = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ createdAt: req.query.date });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByDate };
+```
+```javascript
+// @route   GET /api/deliverables/getByOwner
+// @desc    Get deliverable data by owner
+const getDeliverablesByOwner = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ owner: req.query.owner });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByOwner };
+```
+```javascript
+// @route   GET /api/deliverables/getByAssignee
+// @desc    Get deliverable data by assignee
+const getDeliverablesByAssignee = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ assignee: req.query.assignee });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByAssignee };
+```
+```javascript
+// @route   GET /api/deliverables/getByStatusAndType
+// @desc    Get deliverable data by status and type
+const getDeliverablesByStatusAndType = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ status: req.query.status, type: req.query.type });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByStatusAndType };
+```
+```javascript
+// @route   GET /api/deliverables/getByStatusAndOwner
+// @desc    Get deliverable data by status and owner
+const getDeliverablesByStatusAndOwner = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ status: req.query.status, owner: req.query.owner });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByStatusAndOwner };
+```
+```javascript
+// @route   GET /api/deliverables/getByStatusAndAssignee
+// @desc    Get deliverable data by status and assignee
+const getDeliverablesByStatusAndAssignee = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ status: req.query.status, assignee: req.query.assignee });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByStatusAndAssignee };
+```
+```javascript
+// @route   GET /api/deliverables/getByTypeAndOwner
+// @desc    Get deliverable data by type and owner
+const getDeliverablesByTypeAndOwner = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ type: req.query.type, owner: req.query.owner });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByTypeAndOwner };
+```
+```javascript
+// @route   GET /api/deliverables/getByTypeAndAssignee
+// @desc    Get deliverable data by type and assignee
+const getDeliverablesByTypeAndAssignee = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ type: req.query.type, assignee: req.query.assignee });
+    res.status(200).json({ status: "success", data });
+});
+
+module.exports = { getDeliverablesByTypeAndAssignee };
+```
+```javascript
+// @route   GET /api/deliverables/getByPriorityAndOwner
+// @desc    Get deliverable data by priority and owner
+const getDeliverablesByPriorityAndOwner = asyncHandler(async (req, res) => {
+    const data = await deliverableModel.find({ priority: req.
